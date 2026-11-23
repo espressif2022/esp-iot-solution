@@ -13,6 +13,7 @@
     "cells": 326,
     "failures": [],
     "panelIOLabelScopeChecked": true,
+    "noneSubmitPolicyScopeChecked": true,
     "noOverflow": true
   },
   {
@@ -29,6 +30,7 @@
     "cells": 326,
     "failures": [],
     "panelIOLabelScopeChecked": true,
+    "noneSubmitPolicyScopeChecked": true,
     "noOverflow": true
   }
 ]

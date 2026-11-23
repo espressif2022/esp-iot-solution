@@ -72,6 +72,7 @@ function overviewTable(modes,te,metric){
  const head='<tr><th rowspan="2" scope="col">模式</th>'+angles.map(a=>'<th colspan="2" scope="colgroup">'+a+'°</th>').join('')+'</tr><tr>'+angles.map(()=>'<th class="p" scope="col">Present</th><th class="a" scope="col">adapter</th>').join('')+'</tr>';
  const body=groups.map(g=>{
   let note='';
+  if(g.id.startsWith('NONE_'))note='<span class="metric-note">Present submit policy · adapter: Sync Submit</span>';
   if(g.id.startsWith('TE_C')){const layout=row('present',g.entries[0].mode,0)?.te_layout;if(layout)note='<span class="metric-note">FB: '+esc(layout.image_memory)+' · Full screen · ≈ '+esc(layout.closest_adapter_mode.replace('ADAPTER_TE_',''))+'</span>'}
   const makeRow=e=>{
    const m=e.mode;
