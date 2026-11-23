@@ -17,6 +17,8 @@ index.html 可直接本地打开。results.csv 为原始 FPS、非空绘制率�
 
 条件：LVGL 9.5.0、15 ms 刷新、相同 DPI 与板级驱动；RGB / DSI 开启 XIP。BOX-3：40 MHz、事务上限 153600 B、队列 1；mosaico：40 MHz、事务上限 460800 B、队列 10、PSRAM DMA 直传开启；VoCat：80 MHz、默认事务上限（max_transfer_sz=0）、队列 10、PSRAM DMA 直传关闭。同一块板双方完全相同。SRAM 输入为 50 个逻辑行，PSRAM 输入为全屏容量。PSRAM 全屏容量仍采用 PARTIAL 渲染。adapter PARTIAL 原生仅一个输入 tile，因此不填 D2 adapter 对照。NONE 对照固定输入数量与内存域，Present D2 后台提交与 adapter 调用任务提交的调度不同。TE 为近似布局对照，不能当成相同资源配置。
 
+网页标注更正（2026-11-23）：Direct / Staging / Staging · driver 仅用于 PANEL_IO / GRAM。RGB / DSI 使用帧缓冲扫描路径，不能由 PSRAM 输入推断为 SPI 驱动中转。S3 RGB 双方均配置每块 10 行的双 RGB 扫描 bounce buffer，单列在板级条件中。本次只修正网页标注，保留原始测试数值。
+
 总内存来自独立打开 / 关闭采样：两边均为 24 KiB 内部 SRAM 控制任务与 24 KiB 内部 SRAM LVGL 任务，优先级 6、不绑核，第一次刷新前取样。完整 benchmark 保持链接。SRAM Total Used = 链接器静态 SRAM + 总 INTERNAL|8BIT 堆 − 空闲 INTERNAL|8BIT 堆（堆可包含 RTC RAM；排除缓存/ROM 固定保留及 RTC 静态区）；PSRAM Total Used = 物理 PSRAM − 空闲 PSRAM。框架额外任务正常计入。Run Min Free 的局部监测从打开显示前开始，覆盖打开过程与完整 benchmark，单列且不与独立打开采样混算。
 
 修复：独立 copy worker 在生产者会话重新绑定后继承新生产者优先级。OS 优先级修改由 copy worker 在下一次任务执行前完成；固定 backend override 保留。没有固定优先级 7，也没有逐帧动态切换。负向对照可在修复前代码检出该问题。

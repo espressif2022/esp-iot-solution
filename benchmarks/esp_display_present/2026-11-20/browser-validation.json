@@ -12,6 +12,7 @@
     "selections": 188,
     "cells": 326,
     "failures": [],
+    "panelIOLabelScopeChecked": true,
     "noOverflow": true
   },
   {
@@ -27,6 +28,7 @@
     "selections": 188,
     "cells": 326,
     "failures": [],
+    "panelIOLabelScopeChecked": true,
     "noOverflow": true
   }
 ]

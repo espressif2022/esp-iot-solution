@@ -40,7 +40,7 @@ function teDescription(mode,a){
  return '近似流水线对照：'+layout.closest_adapter_mode.replace('ADAPTER_TE_','')+'；Present '+(layout.staging_buffer?'有 staging':'PSRAM 直发、无 staging')+'。输入 tile 数、LVGL 渲染模式及搬运粒度不同，升降仅表示当前配置的实测差异。';
 }
 function pathNote(r){
- if(!r)return '';
+ if(!r||!['box3-spi','s31-qspi','s3-qspi'].includes(board))return '';
  const observed=r.io_path;let caption='',detail='';
  if(observed?.kind==='direct_configured'||observed?.kind==='staging_configured'){const stage=observed.kind==='staging_configured';return '<span class="metric-note transfer-path" title="按本轮旋转、输入内存域、紧密 stride 与 DMA 配置推导，未采每笔命中次数；驱动仍逐事务检查对齐及中转条件。">'+(stage?'Staging':'Direct')+'</span>';}
  if(observed&&Number.isFinite(observed.direct)&&Number.isFinite(observed.staging)){
@@ -85,7 +85,7 @@ function overviewTable(modes,te,metric){
   };
   return '<tbody data-group="'+esc(g.id)+'">'+(g.split?'<tr class="mode-group"><th colspan="9" scope="rowgroup">'+esc(g.name)+note+'</th></tr>':'')+g.entries.map(makeRow).join('')+'</tbody>';
  }).join('');
- return '<div class="scroll"><table class="overview-table" data-metric="'+metric+'"><thead>'+head+'</thead>'+body+'</table></div><p class="small">FULL / DIRECT / PARTIAL 为并列渲染模式；2FB / 3FB 是模式帧缓冲数，不含额外旋转画布。D1 / D2 是输入缓冲数；容量按实测缓冲审计标注行数或 Full screen。Full screen 仅表示每块可容纳整屏，NONE 仍为 PARTIAL 渲染，不自动变成 DIRECT 或强制全屏重绘。Sync / Async Submit 指 LVGL / 后台任务推进，DMA 完成都可异步。FPS 下灰字是该角度的框架输出路径；Direct + Staging 为实测混用，Direct / Staging 根据配置推导、未采命中次数；Staging · driver 单列已确认的驱动内部中转；Direct 不保证驱动内部零拷贝。adapter NONE 对应 Sync Submit，原生不支持项为 —。</p>';
+ return '<div class="scroll"><table class="overview-table" data-metric="'+metric+'"><thead>'+head+'</thead>'+body+'</table></div><p class="small">FULL / DIRECT / PARTIAL 为并列渲染模式；2FB / 3FB 是模式帧缓冲数，不含额外旋转画布。D1 / D2 是输入缓冲数；容量按实测缓冲审计标注行数或 Full screen。Full screen 仅表示每块可容纳整屏，NONE 仍为 PARTIAL 渲染，不自动变成 DIRECT 或强制全屏重绘。Sync / Async Submit 指 LVGL / 后台任务推进，DMA 完成都可异步。FPS 下灰字仅标注 PANEL_IO / GRAM 的输出路径；RGB / DSI 不使用该标注，RGB 扫描 bounce 单列在板级条件中；Direct + Staging 为实测混用，Direct / Staging 根据配置推导、未采命中次数；Staging · driver 单列已确认的驱动内部中转；Direct 不保证驱动内部零拷贝。adapter NONE 对应 Sync Submit，原生不支持项为 —。</p>';
 }
 function selectedPathSummary(p,ad,angle){
  const parts=[['Present',p],['adapter',ad]].map(([name,r])=>{
