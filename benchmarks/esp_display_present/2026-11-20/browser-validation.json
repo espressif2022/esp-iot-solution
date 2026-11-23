@@ -13,7 +13,7 @@
     "cells": 326,
     "failures": [],
     "panelIOLabelScopeChecked": true,
-    "noneSubmitPolicyScopeChecked": true,
+    "unsupportedAdapterCellsBlank": true,
     "noOverflow": true
   },
   {
@@ -30,7 +30,7 @@
     "cells": 326,
     "failures": [],
     "panelIOLabelScopeChecked": true,
-    "noneSubmitPolicyScopeChecked": true,
+    "unsupportedAdapterCellsBlank": true,
     "noOverflow": true
   }
 ]

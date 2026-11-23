@@ -7,7 +7,7 @@ function visibleMode(r){return key(r)}
 function row(impl,mode,a){return DATA.boards[board].rows.find(r=>r.implementation===impl&&key(r)===mode&&r.rotation===a)}
 function epochNote(r){return ''}
 // Legacy adapter NONE_BACKGROUND_* IDs describe direct LVGL-task submission.
-function reference(mode,a){if(mode.startsWith('TE_C'))return row('adapter',teReferenceMode(mode,a),a);return row('adapter',mode,a)}
+function reference(mode,a){if(mode.startsWith('NONE_BACKGROUND_'))return undefined;if(mode.startsWith('TE_C'))return row('adapter',teReferenceMode(mode,a),a);return row('adapter',mode,a)}
 function value(r){return r?.lvgl_fps??'—'}
 function inputInfo(mode,implementation='present'){
  const rows=DATA.boards[board].rows.filter(r=>r.implementation===implementation&&visibleMode(r)===mode);
@@ -72,7 +72,6 @@ function overviewTable(modes,te,metric){
  const head='<tr><th rowspan="2" scope="col">模式</th>'+angles.map(a=>'<th colspan="2" scope="colgroup">'+a+'°</th>').join('')+'</tr><tr>'+angles.map(()=>'<th class="p" scope="col">Present</th><th class="a" scope="col">adapter</th>').join('')+'</tr>';
  const body=groups.map(g=>{
   let note='';
-  if(g.id.startsWith('NONE_'))note='<span class="metric-note">Present submit policy · adapter: Sync Submit</span>';
   if(g.id.startsWith('TE_C')){const layout=row('present',g.entries[0].mode,0)?.te_layout;if(layout)note='<span class="metric-note">FB: '+esc(layout.image_memory)+' · Full screen · ≈ '+esc(layout.closest_adapter_mode.replace('ADAPTER_TE_',''))+'</span>'}
   const makeRow=e=>{
    const m=e.mode;
@@ -86,7 +85,7 @@ function overviewTable(modes,te,metric){
   };
   return '<tbody data-group="'+esc(g.id)+'">'+(g.split?'<tr class="mode-group"><th colspan="9" scope="rowgroup">'+esc(g.name)+note+'</th></tr>':'')+g.entries.map(makeRow).join('')+'</tbody>';
  }).join('');
- return '<div class="scroll"><table class="overview-table" data-metric="'+metric+'"><thead>'+head+'</thead>'+body+'</table></div><p class="small">FULL / DIRECT / PARTIAL 为并列渲染模式；2FB / 3FB 是模式帧缓冲数，不含额外旋转画布。D1 / D2 是输入缓冲数；容量按实测缓冲审计标注行数或 Full screen。Full screen 仅表示每块可容纳整屏，NONE 仍为 PARTIAL 渲染，不自动变成 DIRECT 或强制全屏重绘。Sync / Async Submit 指 LVGL / 后台任务推进，DMA 完成都可异步。FPS 下灰字仅标注 PANEL_IO / GRAM 的输出路径；RGB / DSI 不使用该标注，RGB 扫描 bounce 单列在板级条件中；Direct + Staging 为实测混用，Direct / Staging 根据配置推导、未采命中次数；Staging · driver 单列已确认的驱动内部中转；Direct 不保证驱动内部零拷贝。adapter NONE 对应 Sync Submit，原生不支持项为 —。</p>';
+ return '<div class="scroll"><table class="overview-table" data-metric="'+metric+'"><thead>'+head+'</thead>'+body+'</table></div><p class="small">FULL / DIRECT / PARTIAL 为并列渲染模式；2FB / 3FB 是模式帧缓冲数，不含额外旋转画布。D1 / D2 是输入缓冲数；容量按实测缓冲审计标注行数或 Full screen。Full screen 仅表示每块可容纳整屏，NONE 仍为 PARTIAL 渲染，不自动变成 DIRECT 或强制全屏重绘。Sync / Async Submit 指 LVGL / 后台任务推进，DMA 完成都可异步。FPS 下灰字仅标注 PANEL_IO / GRAM 的输出路径；RGB / DSI 不使用该标注，RGB 扫描 bounce 单列在板级条件中；Direct + Staging 为实测混用，Direct / Staging 根据配置推导、未采命中次数；Staging · driver 单列已确认的驱动内部中转；Direct 不保证驱动内部零拷贝。不支持项为 —。</p>';
 }
 function selectedPathSummary(p,ad,angle){
  const parts=[['Present',p],['adapter',ad]].map(([name,r])=>{
@@ -98,6 +97,7 @@ function selectedPathSummary(p,ad,angle){
  return parts.length?'<div class="path-summary"><span class="metric-note">Output path · '+angle+'° · 整组测试统计（含预热），非单场景计数</span><div class="path-pair">'+parts.join('')+'</div></div>':'';
 }
 function memorySample(impl,mode,angle,original){
+ if(impl==='adapter'&&mode.startsWith('NONE_BACKGROUND_'))return undefined;
  const sample=DATA.boards[board].memory_samples?.find(r=>r.implementation===impl&&key(r)===mode&&r.rotation===angle);
  return sample?{...original,memory_aligned:sample}:original;
 }

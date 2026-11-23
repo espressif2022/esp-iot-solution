@@ -108,14 +108,14 @@
   "box3-spi": {
     "passed": 20,
     "planned": 20,
-    "matched_native_cases": 4,
+    "matched_native_cases": 2,
     "raw_delta_pct_wins_ties_losses": [
-      2,
+      0,
       1,
       1
     ],
     "nonempty_delta_pct_wins_ties_losses": [
-      2,
+      0,
       0,
       2
     ],
@@ -125,16 +125,16 @@
   "s31-qspi": {
     "passed": 45,
     "planned": 45,
-    "matched_native_cases": 4,
+    "matched_native_cases": 2,
     "raw_delta_pct_wins_ties_losses": [
-      1,
       0,
-      3
+      0,
+      2
     ],
     "nonempty_delta_pct_wins_ties_losses": [
-      1,
       0,
-      3
+      0,
+      2
     ],
     "unresolved_attempts": [],
     "memory_samples": 45
@@ -142,14 +142,14 @@
   "s3-qspi": {
     "passed": 45,
     "planned": 45,
-    "matched_native_cases": 4,
+    "matched_native_cases": 2,
     "raw_delta_pct_wins_ties_losses": [
+      0,
       1,
-      2,
       1
     ],
     "nonempty_delta_pct_wins_ties_losses": [
-      3,
+      1,
       0,
       1
     ],
